@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #ffebee;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background-image: radial-gradient(#ff4081 2px, transparent 2px);
+            background-size: 40px 40px;
+            position: relative;
+        }
+        
+        .container {
+            text-align: center;
+            padding: 40px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 64, 129, 0.3);
+            max-width: 700px;
+            width: 90%;
+            z-index: 10;
+            position: relative;
+            border: 8px solid #ff4081;
+            animation: pulse 2s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            from { box-shadow: 0 10px 30px rgba(255, 64, 129, 0.3); }
+            to { box-shadow: 0 15px 40px rgba(255, 64, 129, 0.5); }
+        }
+        
+        h1 {
+            color: #d81b60;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        p {
+            color: #880e4f;
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .heart-icon {
+            color: #ff4081;
+            font-size: 3rem;
+            margin: 20px 0;
+            animation: heartbeat 1.2s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 18px 40px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .yes-btn {
+            background-color: #4CAF50;
+            color: white;
+            z-index: 2;
+        }
+        
+        .yes-btn:hover {
+            background-color: #388E3C;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(76, 175, 80, 0.4);
+        }
+        
+        .yes-btn:active {
+            transform: translateY(0);
+        }
+        
+        .no-btn {
+            background-color: #f44336;
+            color: white;
+            position: relative;
+            transition: none;
+        }
+        
+        .no-btn:hover {
+            cursor: not-allowed;
+        }
+        
+        .message {
+            display: none;
+            margin-top: 50px;
+            padding: 30px;
+            background: linear-gradient(135deg, #ff80ab, #ff4081);
+            border-radius: 15px;
+            color: white;
+            animation: fadeIn 1.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .message h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .message p {
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .hearts-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            font-size: 24px;
+            opacity: 0;
+            animation: float 5s linear infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            color: #ff4081;
+            font-size: 24px;
+            opacity: 0.7;
+            animation: floatAround 20s infinite linear;
+        }
+        
+        @keyframes floatAround {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(100px, 50px) rotate(90deg);
+            }
+            50% {
+                transform: translate(50px, 100px) rotate(180deg);
+            }
+            75% {
+                transform: translate(-50px, 50px) rotate(270deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+        
+        .counter {
+            margin-top: 20px;
+            color: #d81b60;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            p {
+                font-size: 1.1rem;
+            }
+            
+            button {
+                padding: 15px 30px;
+                font-size: 1.3rem;
+            }
+            
+            .buttons {
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            button {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <div class="container">
+        <i class="fas fa-heart heart-icon"></i>
+        <h1>Will You Be My Valentine?</h1>
+        <p>My heart beats for you every single day. On this special day dedicated to love, I want to ask you a very important question...</p>
+        <p>Would you make me the happiest person and be my Valentine?</p>
+        
+        <div class="buttons">
+            <button class="yes-btn" id="yesBtn">YES! <i class="fas fa-heart"></i></button>
+            <button class="no-btn" id="noBtn">No</button>
+        </div>
+        
+        <div class="counter">Attempts to click "No": <span id="counter">0</span></div>
+        
+        <div class="message" id="message">
+            <h2>You made my day! <i class="fas fa-heart"></i></h2>
+            <p>Date coming up soon!</p>
+            <p>Get ready for the most romantic date of your life!</p>
+            <div class="hearts-container" id="heartsContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const message = document.getElementById('message');
+            const counterElement = document.getElementById('counter');
+            const heartsContainer = document.getElementById('heartsContainer');
+            const floatingHeartsContainer = document.getElementById('floatingHearts');
+            
+            let counter = 0;
+            let isMoving = false;
+            
+            // Create floating background hearts
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.classList.add('floating-heart');
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.top = `${Math.random() * 100}%`;
+                heart.style.fontSize = `${Math.random() * 20 + 15}px`;
+                heart.style.animationDuration = `${Math.random() * 20 + 15}s`;
+                heart.style.opacity = `${Math.random() * 0.5 + 0.3}`;
+                floatingHeartsContainer.appendChild(heart);
+            }
+            
+            // Function to move the No button
+            function moveButton() {
+                if (isMoving) return;
+                
+                isMoving = true;
+                const container = document.querySelector('.container');
+                const containerRect = container.getBoundingClientRect();
+                const buttonRect = noBtn.getBoundingClientRect();
+                
+                // Calculate new position within the container
+                const maxX = containerRect.width - buttonRect.width - 20;
+                const maxY = containerRect.height - buttonRect.height - 20;
+                
+                const newX = Math.random() * maxX;
+                const newY = Math.random() * maxY;
+                
+                // Apply new position
+                noBtn.style.position = 'absolute';
+                noBtn.style.left = `${newX}px`;
+                noBtn.style.top = `${newY}px`;
+                
+                // Update counter
+                counter++;
+                counterElement.textContent = counter;
+                
+                // Reset moving state after a short delay
+                setTimeout(() => {
+                    isMoving = false;
+                }, 300);
+            }
+            
+            // Event listeners for the No button
+            noBtn.addEventListener('mouseover', moveButton);
+            noBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                moveButton();
+            });
+            
+            // Event listener for the Yes button
+            yesBtn.addEventListener('click', function() {
+                // Show the message
+                message.style.display = 'block';
+                
+                // Create animated hearts
+                for (let i = 0; i < 50; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.innerHTML = '❤️';
+                        heart.classList.add('heart');
+                        heart.style.left = `${Math.random() * 100}%`;
+                        heart.style.fontSize = `${Math.random() * 30 + 20}px`;
+                        heart.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                        heartsContainer.appendChild(heart);
+                        
+                        // Remove heart after animation completes
+                        setTimeout(() => {
+                            heart.remove();
+                        }, 5000);
+                    }, i * 100);
+                }
+                
+                // Change button text and disable further clicks
+                yesBtn.innerHTML = "Yay! <i class='fas fa-heart'></i>";
+                yesBtn.disabled = true;
+                yesBtn.style.cursor = 'default';
+                
+                // Hide the No button and counter
+                noBtn.style.display = 'none';
+                document.querySelector('.counter').style.display = 'none';
+                
+                // Change the main message
+                document.querySelector('h1').textContent = "You're My Valentine!";
+                document.querySelector('p').innerHTML = "I'm the luckiest person in the world! <i class='fas fa-heart'></i>";
+            });
+            
+            // Add some initial hearts around the message
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.classList.add('heart');
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.fontSize = `${Math.random() * 20 + 15}px`;
+                heart.style.animationDuration = `${Math.random() * 4 + 3}s`;
+                heartsContainer.appendChild(heart);
+                
+                // Remove heart after animation completes
+                setTimeout(() => {
+                    heart.remove();
+                }, 7000);
+            }
+        });
+    </script>
+</body>
+</html>
